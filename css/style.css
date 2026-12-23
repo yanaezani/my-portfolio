@@ -21,6 +21,53 @@
     --shadow-sm: 0 2px 10px rgba(12, 30, 45, 0.06);
     --shadow-md: 0 12px 30px rgba(12, 30, 45, 0.1);
     --shadow-lg: 0 25px 50px rgba(12, 30, 45, 0.16);
+    --bg: #fff;
+    --surface: #fff;
+    --heading: #08374f;
+    --link: #0c5a8a;
+    --nav-bg: rgba(255, 255, 255, 0.85);
+    --icon-moon: block;
+    --icon-sun: none;
+    color-scheme: light;
+}
+
+/* Dark theme: follows the system setting unless the visitor picked one with the toggle */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --secondary: #131b22;
+        --text: #e3e8ec;
+        --text-muted: #9aa8b3;
+        --border: #26323c;
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.4);
+        --shadow-lg: 0 25px 50px rgba(0, 0, 0, 0.5);
+        --bg: #0e1419;
+        --surface: #17212a;
+        --heading: #eef3f6;
+        --link: #5cb8e6;
+        --nav-bg: rgba(14, 20, 25, 0.85);
+        --icon-moon: none;
+        --icon-sun: block;
+        color-scheme: dark;
+    }
+}
+
+:root[data-theme="dark"] {
+    --secondary: #131b22;
+    --text: #e3e8ec;
+    --text-muted: #9aa8b3;
+    --border: #26323c;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 25px 50px rgba(0, 0, 0, 0.5);
+    --bg: #0e1419;
+    --surface: #17212a;
+    --heading: #eef3f6;
+    --link: #5cb8e6;
+    --nav-bg: rgba(14, 20, 25, 0.85);
+    --icon-moon: none;
+    --icon-sun: block;
+    color-scheme: dark;
 }
 
 html {
@@ -32,7 +79,8 @@ body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.65;
     color: var(--text);
-    background: var(--light);
+    background: var(--bg);
+    transition: background 0.3s ease, color 0.3s ease;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -70,6 +118,23 @@ body {
     transform: translateY(0);
 }
 
+/* Keyboard focus */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Hidden visually but still read by screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
 /* Section heading */
 .eyebrow {
     display: block;
@@ -87,7 +152,7 @@ body {
     font-weight: 800;
     margin-bottom: 48px;
     text-align: center;
-    color: var(--primary-dark);
+    color: var(--heading);
     letter-spacing: -0.01em;
 }
 
@@ -134,7 +199,7 @@ body {
 .project-card,
 .skill-category,
 .contact-row {
-    background: var(--light);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
 }
@@ -171,7 +236,7 @@ body {
    ========================================================================== */
 
 nav {
-    background: rgba(255, 255, 255, 0.85);
+    background: var(--nav-bg);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
@@ -184,6 +249,7 @@ nav .container {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 28px;
     height: 72px;
 }
 
@@ -193,7 +259,7 @@ nav .logo {
     gap: 10px;
     font-size: 16px;
     font-weight: 700;
-    color: var(--primary-dark);
+    color: var(--heading);
     text-decoration: none;
 }
 
@@ -236,12 +302,46 @@ nav a:not(.logo)::after {
     transition: width 0.25s ease;
 }
 
-nav a:not(.logo):hover {
-    color: var(--primary-dark);
+nav a:not(.logo):hover,
+nav a:not(.logo).is-active {
+    color: var(--heading);
 }
 
-nav a:not(.logo):hover::after {
+nav a:not(.logo):hover::after,
+nav a:not(.logo).is-active::after {
     width: 100%;
+}
+
+nav ul {
+    margin-left: auto;
+}
+
+/* Light/dark toggle: shows a moon in light mode and a sun in dark mode */
+.theme-toggle {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    color: var(--heading);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.25s, color 0.25s;
+}
+
+.theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.theme-toggle .icon-moon {
+    display: var(--icon-moon);
+}
+
+.theme-toggle .icon-sun {
+    display: var(--icon-sun);
 }
 
 /* ==========================================================================
@@ -256,6 +356,45 @@ nav a:not(.logo):hover::after {
     padding: 140px 24px 110px;
     text-align: center;
     overflow: hidden;
+}
+
+/* Two soft glows drifting behind the hero text */
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+}
+
+.hero::before {
+    width: 420px;
+    height: 420px;
+    top: -120px;
+    right: -80px;
+    background: rgba(31, 182, 168, 0.28);
+    animation: drift 14s ease-in-out infinite alternate;
+}
+
+.hero::after {
+    width: 360px;
+    height: 360px;
+    bottom: -160px;
+    left: -60px;
+    background: rgba(92, 184, 230, 0.22);
+    animation: drift 18s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift {
+    to {
+        transform: translate(-60px, 40px) scale(1.15);
+    }
+}
+
+.hero .container {
+    position: relative;
+    z-index: 1;
 }
 
 .hero-eyebrow {
@@ -289,9 +428,30 @@ nav a:not(.logo):hover::after {
 
 .hero .subtitle {
     font-size: 19px;
-    margin-bottom: 36px;
+    margin-bottom: 8px;
     opacity: 0.92;
     font-weight: 500;
+}
+
+.hero-typed {
+    font-size: 18px;
+    min-height: 1.65em;
+    margin-bottom: 40px;
+    opacity: 0.85;
+}
+
+.hero-typed .typed {
+    color: #7fe3d9;
+    font-weight: 700;
+    padding-right: 3px;
+    border-right: 2px solid currentColor;
+    animation: caret 0.9s step-end infinite;
+}
+
+@keyframes caret {
+    50% {
+        border-color: transparent;
+    }
 }
 
 .hero-buttons {
@@ -341,7 +501,7 @@ nav a:not(.logo):hover::after {
 .stat-card .stat-number {
     font-size: 28px;
     font-weight: 800;
-    color: var(--primary);
+    color: var(--link);
     display: block;
     margin-bottom: 6px;
 }
@@ -390,7 +550,7 @@ nav a:not(.logo):hover::after {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: var(--light);
+    background: var(--bg);
     border: 3px solid var(--accent);
 }
 
@@ -402,7 +562,7 @@ nav a:not(.logo):hover::after {
 .timeline-header h3 {
     font-size: 19px;
     font-weight: 700;
-    color: var(--primary-dark);
+    color: var(--heading);
 }
 
 .timeline-date {
@@ -411,10 +571,34 @@ nav a:not(.logo):hover::after {
 }
 
 .timeline-company {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     font-size: 14px;
     color: var(--text-muted);
     font-weight: 600;
-    margin-bottom: 14px;
+    margin: 8px 0 14px;
+}
+
+/* Logo tile beside the company or school name; stays white so logos read in dark mode too */
+.company-logo {
+    flex-shrink: 0;
+    height: 40px;
+    min-width: 40px;
+    padding: 6px 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.company-logo img {
+    display: block;
+    max-height: 28px;
+    max-width: 110px;
+    height: auto;
 }
 
 .timeline-item li {
@@ -477,8 +661,98 @@ nav a:not(.logo):hover::after {
     gap: 10px;
 }
 
-.project-card h3 {
+/* Full-bleed screenshot carousel at the top of a card; swipe or use the arrows */
+.project-gallery {
+    position: relative;
+    width: calc(100% + 64px);
+    margin: -32px -32px 24px;
+    background: linear-gradient(180deg, #1a5d8f 0%, #2595cc 100%);
+    border-bottom: 1px solid var(--border);
+}
+
+.gallery-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.gallery-track::-webkit-scrollbar {
+    display: none;
+}
+
+.gallery-track img {
+    flex: 0 0 100%;
+    height: 400px;
+    object-fit: contain;
+    scroll-snap-align: start;
+}
+
+.gallery-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
     color: var(--primary-dark);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: opacity 0.25s, transform 0.25s;
+}
+
+.gallery-btn:hover {
+    transform: translateY(-50%) scale(1.08);
+}
+
+.gallery-btn:disabled {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gallery-prev {
+    left: 12px;
+}
+
+.gallery-next {
+    right: 12px;
+}
+
+.gallery-count {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(8, 55, 79, 0.7);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Raw phone screenshots (no store artwork around them) get breathing room */
+.gallery-screens .gallery-track img {
+    padding: 20px 0;
+}
+
+/* FloraHub's plant theme */
+.gallery-green {
+    background: linear-gradient(180deg, #2f7a4f 0%, #4fa36f 100%);
+}
+
+/* A single image needs no arrows or counter */
+.project-gallery.is-single .gallery-btn,
+.project-gallery.is-single .gallery-count {
+    display: none;
+}
+
+.project-card h3 {
+    color: var(--heading);
     margin-bottom: 6px;
     font-size: 21px;
     font-weight: 700;
@@ -490,6 +764,7 @@ nav a:not(.logo):hover::after {
 }
 
 .project-card .subtitle {
+    text-align: left;
     color: var(--accent);
     font-size: 13px;
     font-weight: 600;
@@ -503,6 +778,17 @@ nav a:not(.logo):hover::after {
     font-size: 14.5px;
 }
 
+/* "My role" callout on project cards */
+.project-card p.project-role {
+    text-align: left;
+    color: var(--text);
+    font-size: 13.5px;
+    padding: 10px 14px;
+    background: var(--secondary);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+}
+
 .tech-stack {
     display: flex;
     flex-wrap: wrap;
@@ -512,7 +798,7 @@ nav a:not(.logo):hover::after {
 
 .tech-tag {
     background: var(--secondary);
-    color: var(--primary-dark);
+    color: var(--heading);
     border: 1px solid var(--border);
     padding: 5px 13px;
     border-radius: 999px;
@@ -529,7 +815,7 @@ nav a:not(.logo):hover::after {
 }
 
 .project-links a {
-    color: var(--primary);
+    color: var(--link);
     text-decoration: none;
     font-weight: 600;
     font-size: 13.5px;
@@ -558,7 +844,7 @@ nav a:not(.logo):hover::after {
 }
 
 .skill-category h3 {
-    color: var(--primary-dark);
+    color: var(--heading);
     margin-bottom: 16px;
     font-size: 15px;
     font-weight: 700;
@@ -567,14 +853,32 @@ nav a:not(.logo):hover::after {
 }
 
 .skill-category li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     padding: 7px 0;
 }
 
-.skill-category li::before {
-    content: "▸ ";
-    color: var(--accent);
-    font-weight: 700;
-    margin-right: 8px;
+.skill-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+/* Skills without a logo get a small accent dot in the same slot */
+.skill-icon-fallback {
+    width: 22px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.skill-icon-fallback::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
 }
 
 /* ==========================================================================
@@ -624,7 +928,7 @@ nav a:not(.logo):hover::after {
 }
 
 .contact-info a {
-    color: var(--primary-dark);
+    color: var(--heading);
     text-decoration: none;
     font-weight: 600;
     font-size: 15.5px;
@@ -652,19 +956,207 @@ footer p {
 }
 
 /* ==========================================================================
+   Buddy (cartoon girl drawn by js/main.js)
+   ========================================================================== */
+
+.buddy .buddy-leg,
+.buddy .buddy-arm {
+    transform-box: fill-box;
+}
+
+.buddy .buddy-arm {
+    transform-origin: 50% 10%;
+}
+
+/* Walks down each timeline line as the page scrolls */
+.timeline-walker {
+    position: absolute;
+    top: 0;
+    left: -8px;
+    width: 36px;
+    z-index: 2;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.timeline-walker .buddy {
+    display: block;
+    width: 36px;
+    height: 50px;
+}
+
+/* Legs and arms only move while the page is scrolling */
+.timeline-walker.is-walking .buddy-leg-l,
+.timeline-walker.is-walking .buddy-arm-l {
+    animation: buddy-step 0.36s ease-in-out infinite alternate;
+}
+
+.timeline-walker.is-walking .buddy-leg-r,
+.timeline-walker.is-walking .buddy-arm-r {
+    animation: buddy-step 0.36s ease-in-out infinite alternate-reverse;
+}
+
+.timeline-walker.is-walking .buddy-arm-l {
+    animation-name: buddy-swing;
+}
+
+.timeline-walker.is-walking .buddy-arm-r {
+    animation-name: buddy-swing;
+}
+
+.timeline-walker.is-walking .buddy-body {
+    animation: buddy-bob 0.18s ease-in-out infinite alternate;
+}
+
+@keyframes buddy-step {
+    to {
+        transform: translateY(-2.5px);
+    }
+}
+
+@keyframes buddy-swing {
+    from {
+        transform: rotate(14deg);
+    }
+    to {
+        transform: rotate(-14deg);
+    }
+}
+
+@keyframes buddy-bob {
+    to {
+        transform: translateY(-1px);
+    }
+}
+
+/* Pops up standing on a button while it is hovered, tapped or focused */
+.buddy-pop {
+    position: absolute;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -100%) scale(0);
+    transform-origin: 50% 100%;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+
+.buddy-pop.is-visible {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+}
+
+/* Hanging below a button near the top of the screen, speech bubble underneath */
+.buddy-pop.is-below {
+    flex-direction: column-reverse;
+    transform: translate(-50%, 6px) scale(0);
+    transform-origin: 50% 0;
+}
+
+.buddy-pop.is-below.is-visible {
+    transform: translate(-50%, 6px) scale(1);
+}
+
+.buddy-pop.is-below .buddy-bubble {
+    margin: 6px 0 0;
+}
+
+.buddy-pop.is-below .buddy-bubble::after {
+    top: -4px;
+    bottom: auto;
+}
+
+.buddy-bubble {
+    position: relative;
+    margin-bottom: 6px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    background: #fff;
+    color: #08374f;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: var(--shadow-md);
+}
+
+.buddy-bubble::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 9px;
+    height: 9px;
+    background: #fff;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.buddy-pop .buddy {
+    display: block;
+    width: 44px;
+    height: 61px;
+}
+
+/* Waves while the popup is showing */
+.buddy-pop.is-visible .buddy-arm-r {
+    animation: buddy-wave 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes buddy-wave {
+    from {
+        transform: rotate(-150deg);
+    }
+    to {
+        transform: rotate(-115deg);
+    }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html,
+    .gallery-track {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .hero-typed .typed {
+        border-right: none;
+    }
+}
+
+/* ==========================================================================
    Responsive
    ========================================================================== */
+
+/* Mid-size screens: drop the name beside the logo so the nav stays on one line */
+@media (max-width: 960px) {
+    .logo-text {
+        display: none;
+    }
+}
 
 @media (max-width: 768px) {
     nav .container {
         gap: 12px;
     }
 
-    .logo-text {
-        display: none;
-    }
-
     nav ul {
+        min-width: 0;
         gap: 16px;
         overflow-x: auto;
         white-space: nowrap;
@@ -684,7 +1176,8 @@ footer p {
         font-size: 34px;
     }
 
-    .hero .subtitle {
+    .hero .subtitle,
+    .hero-typed {
         font-size: 16px;
     }
 

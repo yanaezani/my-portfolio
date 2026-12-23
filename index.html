@@ -3,11 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shaufy Yana Ezani - Software Developer</title>
+    <title>Shaufy Yana Ezani - Software Engineer</title>
+    <meta name="description" content="Shaufy Yana Ezani is a Software Engineer (Full Stack) in Petaling Jaya working with C#, .NET, SQL Server and Flutter.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://my-portfolio-olive-eight.vercel.app/">
+    <meta property="og:title" content="Shaufy Yana Ezani - Software Engineer">
+    <meta property="og:description" content="Software Engineer (Full Stack) working with C#, .NET, SQL Server and Flutter. View my experience, projects and resume.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261223-11">
+    <script>
+        // Apply a saved light/dark choice before the page paints, so it doesn't flash
+        try {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+        } catch (e) {}
+    </script>
 </head>
 <body>
     <!-- Navigation -->
@@ -25,18 +38,26 @@
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <button class="theme-toggle" type="button" aria-label="Switch between light and dark mode">
+                <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </button>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <section class="hero">
         <div class="container">
-            <span class="hero-eyebrow"><span class="dot"></span> Open to new opportunities</span>
+            <span class="hero-eyebrow"><span class="dot"></span> Open to work · Available immediately</span>
             <h1>Shaufy Yana Ezani</h1>
-            <p class="subtitle">Full-Stack Developer | C# .NET | SQL Server | Flutter</p>
+            <p class="subtitle">Software Engineer (Full Stack)</p>
+            <p class="hero-typed">
+                <span class="visually-hidden">Building with C# .NET, SQL Server, Flutter and Kentico CMS</span>
+                <span aria-hidden="true">Building with <span class="typed" data-words="C# .NET|SQL Server|Flutter|Kentico CMS">C# .NET</span></span>
+            </p>
             <div class="hero-buttons">
                 <a href="#projects" class="btn btn-primary">View My Work</a>
-                <a href="https://docs.google.com/document/d/1jGD0g9AjKWZRXMMFtfcZwkOhfNg4QzetajnnmVnIMBY/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Download Resume</a>
+                <a href="assets/Shaufy_Yana_Ezani_Resume.pdf" download class="btn btn-secondary" data-buddy="Here's my resume!">Download Resume</a>
             </div>
         </div>
     </section>
@@ -48,22 +69,21 @@
                 <span class="eyebrow reveal">Get to know me</span>
                 <h2 class="section-title reveal">About Me</h2>
                 <div class="about-content reveal">
-                    <p>I'm a Software Developer with hands-on experience in full-stack development, specializing in mobile applications and web solutions. Currently a Full-Stack Developer at 121Advisor, building and enhancing a customer-facing web portal with C#, .NET and Kentico CMS, while also supporting the company's Flutter mobile app.</p>
-                    <p>I'm passionate about writing clean, maintainable code and building user-centric applications. My expertise spans Flutter mobile development, REST API integration, and SQL Server optimization. I'm fluent in English and Bahasa Malaysia, with conversational Mandarin.</p>
-                    <p>When I'm not coding, I'm exploring new technologies, contributing to personal projects, and continuously learning to stay updated with industry trends.</p>
+                    <p>I'm a Software Engineer (Full Stack) who builds web portals, enterprise systems and cross-platform mobile apps. I work with C#, .NET, Kentico CMS, Microsoft SQL Server and REST APIs, and build mobile apps with Flutter, Xamarin and Firebase. I've worked on payment and warehouse management systems, reporting, UAT and on-site user support, and I use AI tools like ChatGPT, GitHub Copilot and Claude to work faster. I'm fluent in English and Bahasa Malaysia, with conversational Mandarin.</p>
+                    <p>Outside of work, I enjoy journaling and drawing. Both help me slow down, think things through and pay attention to small details, which carries over into how I approach UI work.</p>
                 </div>
                 <div class="about-stats reveal">
+                    <div class="stat-card">
+                        <span class="stat-number">1.5+</span>
+                        <span class="stat-label">Years Experience</span>
+                    </div>
                     <div class="stat-card">
                         <span class="stat-number">3</span>
                         <span class="stat-label">Mobile Apps Built</span>
                     </div>
                     <div class="stat-card">
-                        <span class="stat-number">2</span>
-                        <span class="stat-label">Languages Spoken</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="stat-number">10+</span>
-                        <span class="stat-label">Technologies Used</span>
+                        <span class="stat-number">5&times;</span>
+                        <span class="stat-label">Dean's List</span>
                     </div>
                 </div>
             </div>
@@ -77,16 +97,21 @@
                 <div class="timeline">
                     <article class="timeline-item reveal">
                         <div class="timeline-header">
-                            <h3>Full-Stack Developer</h3>
-                            <span class="timeline-date">Aug 2026 - Present</span>
+                            <h3>Software Engineer (Full Stack)</h3>
+                            <span class="timeline-date">Aug 2026 - Nov 2026</span>
                         </div>
-                        <p class="timeline-company">121Advisor, Petaling Jaya, Selangor</p>
+                        <div class="timeline-company">
+                            <span class="company-logo"><img src="assets/logos/121advisor.svg" alt="121Advisor logo" width="110" height="16"></span>
+                            <span>121Advisor, Petaling Jaya, Selangor</span>
+                        </div>
                         <ul>
-                            <li>Develop and enhance features for the company's customer-facing web portal using C#, .NET and Kentico CMS with Microsoft SQL Server.</li>
-                            <li>Delivered a frontend change request that consumes backend APIs and dynamically filters portal data based on user selections.</li>
-                            <li>Implementing a UI/UX revamp of the customer portal's login and dashboard pages.</li>
-                            <li>Serve as backup developer for the company's Flutter and Firebase mobile application, handling fixes when required.</li>
-                            <li>Manage source code and change requests using TFS (Team Foundation Server).</li>
+                            <li>Led the UI/UX revamp of the customer portal's login and dashboard pages (C#, .NET, Kentico CMS, SQL Server), making them easier to use and more consistent.</li>
+                            <li>Wrote a production deployment checklist for the UI/UX revamp change request. The client reviewed it and uses it to guide their own production deployments.</li>
+                            <li>Built frontend features that call backend APIs to filter portal data based on what users select, so customers find what they need faster.</li>
+                            <li>Maintained the production Xamarin app during its move to Flutter, fixing issues in both apps and the .NET backend to keep production stable.</li>
+                            <li>Built iOS and Android releases for UAT and managed Firebase push notifications and app versioning, so stakeholders could test fixes before release.</li>
+                            <li>Used AI-assisted development tools to work faster and improve code quality.</li>
+                            <li>Managed source code and change requests in TFS (Team Foundation Server) so changes stayed traceable across projects.</li>
                         </ul>
                     </article>
                     <article class="timeline-item reveal">
@@ -94,40 +119,77 @@
                             <h3>Software Developer</h3>
                             <span class="timeline-date">April 2025 - Aug 2026</span>
                         </div>
-                        <p class="timeline-company">Allgo Technologies Sdn Bhd, Kuala Lumpur</p>
+                        <div class="timeline-company">
+                            <span class="company-logo"><img src="assets/logos/allgo.png" alt="Allgo Technologies logo" width="45" height="28"></span>
+                            <span>Allgo Technologies Sdn Bhd, Kuala Lumpur</span>
+                        </div>
                         <ul>
-                            <li>Developed and implemented a Warehouse Management System (WMS) to improve inventory tracking, stock accuracy, and warehouse operations efficiency.</li>
-                            <li>Utilized the LeanCodee low-code platform to accelerate application development while ensuring scalability, responsiveness, and maintainability.</li>
-                            <li>Designed, developed, and optimized SQL Stored Procedures for data retrieval, complex queries, and transaction processing, improving system performance.</li>
-                            <li>Developed and maintained JasperReports templates for key warehouse documents including Delivery Orders, Picking Lists, Packing Labels, and Inventory Adjustment Reports.</li>
-                            <li>Built data visualization dashboards using LeanBI to enable real-time monitoring.</li>
-                            <li>Developed responsive mobile user interfaces using Vue.js, enhancing usability and user experience.</li>
-                            <li>Collaborated with the LeanCodee product team in Suzhou, China to gather platform requirements, request enhancements, and deepen technical knowledge.</li>
-                            <li>Performed system testing and debugging to ensure application reliability, and provided on-site technical and end-user support.</li>
-                            <li>Conducted an online mentor session for 20+ participants to introduce the LeanCodee low-code platform, improving onboarding familiarity and adoption.</li>
+                            <li>Developed and maintained a Warehouse Management System (WMS) on the LeanCodee low-code platform, supporting inventory tracking, stock control and daily warehouse operations.</li>
+                            <li>Wrote and optimised Microsoft SQL Server stored procedures for data retrieval, complex queries and transaction processing, improving the reliability of warehouse transactions.</li>
+                            <li>Developed responsive mobile user interfaces in Vue.js for warehouse users, making on-floor tasks easier to complete on mobile devices.</li>
+                            <li>Built and maintained JasperReports templates for Delivery Orders, Picking Lists, Packing Labels and Inventory Adjustment Reports, and real-time LeanBI dashboards giving management live visibility of warehouse operations.</li>
+                            <li>Coordinated with the LeanCodee product team in Suzhou, China, in English and Mandarin, to clarify requirements and secure platform enhancements for the client.</li>
+                            <li>Performed system testing and debugging, and provided on-site technical support and user training, resolving live warehouse issues to minimise operational downtime.</li>
+                            <li>Conducted an online training session for 20+ participants introducing and demonstrating the LeanCodee platform.</li>
                         </ul>
                     </article>
                     <article class="timeline-item reveal">
                         <div class="timeline-header">
-                            <h3>Software Developer | Internship</h3>
+                            <h3>Software Engineer | Internship</h3>
                             <span class="timeline-date">Oct 2024 - Mar 2025</span>
                         </div>
-                        <p class="timeline-company">Longbow Solutions Sdn Bhd, Cyberjaya</p>
+                        <div class="timeline-company">
+                            <span class="company-logo"><img src="assets/logos/longbow.png" alt="Longbow Solutions logo" width="41" height="28"></span>
+                            <span>Longbow Solutions Sdn Bhd, Cyberjaya</span>
+                        </div>
                         <ul>
-                            <li>Contributed to the Kuching Urban Transportation System (KUTS) and Sarawak Unified Card (SUC) projects by developing the Fund Management Module and Report Module using ASP.NET and C#.</li>
-                            <li>Implemented database structures in Microsoft SSMS and created APIs for seamless backend-to-frontend integration.</li>
-                            <li>Enhanced the user interface by making design improvements and implementing dynamic components using HTML, CSS, and JavaScript.</li>
-                            <li>Participated in User Acceptance Testing (UAT) sessions in Sarawak, collaborating with stakeholders to validate system functionality.</li>
+                            <li>Developed the fund transaction module for a smart card e-wallet and transport payment system (KUTS and SUC projects), building the frontend and backend APIs in C# and ASP.NET for fund purchases, reviews, approvals and transaction tracking.</li>
+                            <li>Implemented role-based access control (RBAC) to restrict access for fund reviewers and approvers.</li>
+                            <li>Designed Microsoft SQL Server database structures and used Entity Framework and LINQ for data access, optimising queries to improve performance on large transaction datasets.</li>
+                            <li>Built a transaction reporting feature with sorting, filtering and real-time updates using JavaScript and AJAX, and improved dashboard UI and navigation for better usability.</li>
+                            <li>Participated in SIT and test script preparation, and in on-site UAT sessions with SAINS in Sarawak, documenting stakeholder feedback to identify system improvements.</li>
                         </ul>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- Education Section -->
-        <section class="section section-alt" id="education">
+        <!-- Recommendations Section -->
+        <section class="section section-alt" id="recommendations">
             <div class="container">
-                <span class="eyebrow reveal">Academic background</span>
+                <span class="eyebrow reveal">What others say</span>
+                <h2 class="section-title reveal">Recommendations</h2>
+                <div class="projects-grid">
+                    <article class="project-card reveal">
+                        <div class="project-card-header">
+                            <h3>One Two One Advisor Sdn Bhd</h3>
+                            <span class="project-date">Nov 2026</span>
+                        </div>
+                        <p class="subtitle">Christopher Gui, Chief Operating Officer &amp; Mohd Zaidi Bin Husin, Head of IT</p>
+                        <p>&ldquo;She demonstrated solid technical proficiency and consistently applied good coding practices in her work... I am confident that she will be a valuable asset to any organisation that offers her the opportunity to further develop her expertise and grow professionally.&rdquo;</p>
+                        <div class="project-links">
+                            <a href="assets/121Advisor_Recommendation_Letter.pdf" target="_blank" rel="noopener noreferrer">Read Letter &rarr;</a>
+                        </div>
+                    </article>
+                    <article class="project-card reveal">
+                        <div class="project-card-header">
+                            <h3>Longbow Solutions Sdn Bhd</h3>
+                            <span class="project-date">Mar 2025</span>
+                        </div>
+                        <p class="subtitle">Patrick Ling, Managing Director</p>
+                        <p>&ldquo;She also proved to be a willing and fast learner, taking on feedback and incorporating them into her deliverables... Overall, we found Shaufy Yana to be a very capable colleague.&rdquo;</p>
+                        <div class="project-links">
+                            <a href="assets/Longbow_Recommendation_Letter.pdf" target="_blank" rel="noopener noreferrer">Read Letter &rarr;</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section class="section" id="education">
+            <div class="container">
+                <span class="eyebrow reveal">Academic background &amp; certifications</span>
                 <h2 class="section-title reveal">Education</h2>
                 <div class="timeline">
                     <article class="timeline-item reveal">
@@ -135,7 +197,10 @@
                             <h3>Bachelor of Computer Science (Software Development)</h3>
                             <span class="timeline-date">2021 - 2025</span>
                         </div>
-                        <p class="timeline-company">University Technical Malaysia Melaka · Cumulative GPA: 3.65</p>
+                        <div class="timeline-company">
+                            <span class="company-logo"><img src="assets/logos/utem.png" alt="UTeM logo" width="28" height="28"></span>
+                            <span>Universiti Teknikal Malaysia Melaka (UTeM) · Cumulative GPA: 3.65</span>
+                        </div>
                         <ul>
                             <li>Achieved Dean's List honours in Semester 1, 3, 4, 5, and 6 for academic performance.</li>
                         </ul>
@@ -145,30 +210,59 @@
                             <h3>Physical Sciences</h3>
                             <span class="timeline-date">2019 - 2021</span>
                         </div>
-                        <p class="timeline-company">College Matriculation Kedah · Cumulative GPA: 4.00</p>
+                        <div class="timeline-company">
+                            <span class="company-logo"><img src="assets/logos/kmk.png" alt="Kolej Matrikulasi Kedah logo" width="36" height="28"></span>
+                            <span>Kolej Matrikulasi Kedah · Cumulative GPA: 4.00</span>
+                        </div>
                         <ul>
                             <li>Graduated with a perfect cumulative GPA of 4.00.</li>
                             <li>Relevant Coursework: Mathematics, Computer Science, Chemistry, Physics.</li>
                         </ul>
+                    </article>
+                    <article class="timeline-item reveal">
+                        <div class="timeline-header">
+                            <h3>Google Cloud Computing Foundations</h3>
+                            <span class="timeline-date">Certification</span>
+                        </div>
+                        <div class="timeline-company">
+                            <span class="company-logo"><img src="assets/logos/googlecloud.svg" alt="Google Cloud logo" width="28" height="28"></span>
+                            <span>Google Cloud</span>
+                        </div>
                     </article>
                 </div>
             </div>
         </section>
 
         <!-- Projects Section -->
-        <section class="section" id="projects">
+        <section class="section section-alt" id="projects">
             <div class="container">
                 <span class="eyebrow reveal">Selected work</span>
                 <h2 class="section-title reveal">Featured Projects</h2>
                 <div class="projects-grid">
                     <!-- Fleetros -->
                     <article class="project-card reveal">
+                        <div class="project-gallery" role="region" aria-roledescription="carousel" aria-label="Fleetros screenshots">
+                            <div class="gallery-track">
+                                <img src="assets/projects/fleetros-1.jpg" alt="Fleetros reports dashboard with revenue and booking statistics" width="404" height="882" loading="lazy">
+                                <img src="assets/projects/fleetros-2.jpg" alt="Fleetros pricing configuration with daily, weekly and monthly rates" width="404" height="882" loading="lazy">
+                                <img src="assets/projects/fleetros-3.jpg" alt="Fleetros accident report with incident and staff details" width="404" height="882" loading="lazy">
+                                <img src="assets/projects/fleetros-4.jpg" alt="Fleetros fleet calendar showing booking availability" width="404" height="882" loading="lazy">
+                            </div>
+                            <button class="gallery-btn gallery-prev" type="button" aria-label="Previous screenshot">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                            </button>
+                            <button class="gallery-btn gallery-next" type="button" aria-label="Next screenshot">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                            </button>
+                            <span class="gallery-count" aria-live="polite">1 / 4</span>
+                        </div>
                         <div class="project-card-header">
                             <h3>Fleetros</h3>
-                            <span class="project-date">Jan 2026 - Present</span>
+                            <span class="project-date">Jan 2026 - Aug 2026</span>
                         </div>
                         <p class="subtitle">Fleet & Vehicle Rental Management Mobile App</p>
-                        <p>A comprehensive mobile application for fleet management built with Capacitor and Tailwind CSS. Features include vehicle tracking, booking management with preview-modify flows, payment processing, settlements, accident reports, and loyalty programs.</p>
+                        <p>A comprehensive mobile application for fleet management built with Capacitor and Tailwind CSS. Features include vehicle tracking, booking management with preview-modify flows, payment processing, settlements, accident reports, and loyalty programs. Live on the App Store and Google Play.</p>
+                        <p class="project-role"><strong>My role:</strong> Built the app's frontend with Capacitor, HTML and Tailwind CSS and integrated its REST APIs, working with the backend developer on API design and deployment.</p>
                         <div class="tech-stack">
                             <span class="tech-tag">Capacitor</span>
                             <span class="tech-tag">Tailwind CSS</span>
@@ -176,6 +270,8 @@
                             <span class="tech-tag">REST APIs</span>
                         </div>
                         <div class="project-links">
+                            <a href="https://apps.apple.com/my/app/fleetros/id6789764617" target="_blank" rel="noopener noreferrer">App Store →</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.fleetros.app" target="_blank" rel="noopener noreferrer">Google Play →</a>
                             <a href="https://www.figma.com/design/396GjLeePpXWoLVgZihiBI/Car-Rental-Booking-UI-Design?node-id=50-104&t=ujwlEURF6IPJt293-1" target="_blank" rel="noopener noreferrer">Figma Design →</a>
                             <a href="https://drive.google.com/file/d/1iu5YGeGjRU0_FXegRpyp3Tzj4lMs-a8w/view?usp=sharing" target="_blank" rel="noopener noreferrer">Demo Snippets →</a>
                         </div>
@@ -183,12 +279,29 @@
 
                     <!-- Travel App -->
                     <article class="project-card reveal">
+                        <div class="project-gallery gallery-screens" role="region" aria-roledescription="carousel" aria-label="Travel App screenshots">
+                            <div class="gallery-track">
+                                <img src="assets/projects/travel-1.jpg" alt="Travel App welcome screen with an Explore button" width="360" height="800" loading="lazy">
+                                <img src="assets/projects/travel-2.jpg" alt="Travel App home feed of travel guides by category" width="360" height="800" loading="lazy">
+                                <img src="assets/projects/travel-3.jpg" alt="Travel App restaurant detail page with rating, description and facilities" width="360" height="800" loading="lazy">
+                                <img src="assets/projects/travel-4.jpg" alt="Travel App reviews page with rating breakdown" width="360" height="800" loading="lazy">
+                                <img src="assets/projects/travel-5.jpg" alt="Travel App map showing the route to a restaurant" width="360" height="800" loading="lazy">
+                            </div>
+                            <button class="gallery-btn gallery-prev" type="button" aria-label="Previous screenshot">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                            </button>
+                            <button class="gallery-btn gallery-next" type="button" aria-label="Next screenshot">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                            </button>
+                            <span class="gallery-count" aria-live="polite">1 / 5</span>
+                        </div>
                         <div class="project-card-header">
                             <h3>Travel App</h3>
                             <span class="project-date">Aug 2025 - Dec 2025</span>
                         </div>
                         <p class="subtitle">Location-Based Travel Mobile Application</p>
                         <p>Feature-rich mobile travel application built with Flutter. Integrates Google Maps API for location services, implements token-based authentication, and includes rating/review systems. Tested and debugged using Postman for API stability.</p>
+                        <p class="project-role"><strong>My role:</strong> Designed the UI in Figma and built the app in Flutter, taking it from design to a working app.</p>
                         <div class="tech-stack">
                             <span class="tech-tag">Flutter</span>
                             <span class="tech-tag">Google Maps API</span>
@@ -205,12 +318,29 @@
 
                     <!-- FloraHub -->
                     <article class="project-card reveal">
+                        <div class="project-gallery gallery-screens gallery-green" role="region" aria-roledescription="carousel" aria-label="FloraHub screenshots">
+                            <div class="gallery-track">
+                                <img src="assets/projects/florahub-1.jpg" alt="FloraHub welcome screen with an illustration of a person watering plants" width="562" height="1116" loading="lazy">
+                                <img src="assets/projects/florahub-2.jpg" alt="FloraHub home screen with plant search and popular plants" width="550" height="1112" loading="lazy">
+                                <img src="assets/projects/florahub-3.jpg" alt="FloraHub plant page for a Peace Lily with manual, auto and scheduled watering controls" width="546" height="1108" loading="lazy">
+                                <img src="assets/projects/florahub-4.jpg" alt="FloraHub schedule watering screen with pump timers" width="548" height="1116" loading="lazy">
+                                <img src="assets/projects/florahub-5.jpg" alt="FloraHub reports screen with monthly and yearly water cost charts" width="554" height="1112" loading="lazy">
+                            </div>
+                            <button class="gallery-btn gallery-prev" type="button" aria-label="Previous screenshot">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                            </button>
+                            <button class="gallery-btn gallery-next" type="button" aria-label="Next screenshot">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                            </button>
+                            <span class="gallery-count" aria-live="polite">1 / 5</span>
+                        </div>
                         <div class="project-card-header">
                             <h3>FloraHub</h3>
                             <span class="project-date">Mar 2024 - Jul 2024</span>
                         </div>
                         <p class="subtitle">Smart Plant Hydration System (IoT + Mobile)</p>
                         <p>Final year project combining IoT sensors with a mobile app. Built with Flutter, Spring Boot, and Grafana for data visualization. Features real-time soil moisture monitoring, automated watering, and analytics dashboard for sustainable plant care.</p>
+                        <p class="project-role"><strong>My role:</strong> Solo project. Built the whole system myself: the Flutter app, the Spring Boot backend, the IoT sensors and watering hardware, and the Grafana dashboards.</p>
                         <div class="tech-stack">
                             <span class="tech-tag">Flutter</span>
                             <span class="tech-tag">Dart</span>
@@ -236,37 +366,40 @@
                     <article class="skill-category reveal">
                         <h3>Mobile Development</h3>
                         <ul>
-                            <li>Flutter & Dart</li>
-                            <li>Capacitor</li>
-                            <li>Mobile-First Design</li>
+                            <li><img class="skill-icon" src="assets/icons/flutter.svg" alt="" width="22" height="22">Flutter & Dart</li>
+                            <li><img class="skill-icon" src="assets/icons/xamarin.svg" alt="" width="22" height="22">Xamarin</li>
+                            <li><img class="skill-icon" src="assets/icons/capacitor.svg" alt="" width="22" height="22">Capacitor</li>
+                            <li><span class="skill-icon-fallback" aria-hidden="true"></span>Mobile-First Design</li>
                         </ul>
                     </article>
                     <article class="skill-category reveal">
                         <h3>Frontend</h3>
                         <ul>
-                            <li>Vue.js</li>
-                            <li>JavaScript/HTML/CSS</li>
-                            <li>Tailwind CSS</li>
-                            <li>Kentico CMS</li>
+                            <li><img class="skill-icon" src="assets/icons/vuejs.svg" alt="" width="22" height="22">Vue.js</li>
+                            <li><img class="skill-icon" src="assets/icons/javascript.svg" alt="" width="22" height="22">JavaScript/HTML/CSS</li>
+                            <li><img class="skill-icon" src="assets/icons/tailwindcss.svg" alt="" width="22" height="22">Tailwind CSS</li>
                         </ul>
                     </article>
                     <article class="skill-category reveal">
                         <h3>Backend & Databases</h3>
                         <ul>
-                            <li>Spring Boot</li>
-                            <li>C# & .NET</li>
-                            <li>SQL Server</li>
-                            <li>REST APIs</li>
+                            <li><img class="skill-icon" src="assets/icons/csharp.svg" alt="" width="22" height="22">C#, .NET & ASP.NET</li>
+                            <li><span class="skill-icon-fallback" aria-hidden="true"></span>Entity Framework & LINQ</li>
+                            <li><span class="skill-icon-fallback" aria-hidden="true"></span>Kentico CMS</li>
+                            <li><img class="skill-icon" src="assets/icons/spring.svg" alt="" width="22" height="22">Spring Boot</li>
+                            <li><img class="skill-icon" src="assets/icons/microsoftsqlserver.svg" alt="" width="22" height="22">SQL Server & Stored Procedures</li>
+                            <li><span class="skill-icon-fallback" aria-hidden="true"></span>REST APIs</li>
                         </ul>
                     </article>
                     <article class="skill-category reveal">
                         <h3>Tools & Platforms</h3>
                         <ul>
-                            <li>Git & GitHub</li>
-                            <li>Postman</li>
-                            <li>Figma</li>
-                            <li>Firebase</li>
-                            <li>TFS</li>
+                            <li><img class="skill-icon" src="assets/icons/git.svg" alt="" width="22" height="22">Git & GitHub</li>
+                            <li><img class="skill-icon" src="assets/icons/postman.svg" alt="" width="22" height="22">Postman</li>
+                            <li><img class="skill-icon" src="assets/icons/figma.svg" alt="" width="22" height="22">Figma</li>
+                            <li><img class="skill-icon" src="assets/icons/firebase.svg" alt="" width="22" height="22">Firebase</li>
+                            <li><img class="skill-icon" src="assets/icons/azuredevops.svg" alt="" width="22" height="22">TFS</li>
+                            <li><span class="skill-icon-fallback" aria-hidden="true"></span>JasperReports</li>
                         </ul>
                     </article>
                 </div>
@@ -278,15 +411,15 @@
             <div class="container">
                 <span class="eyebrow reveal">Let's talk</span>
                 <h2 class="section-title reveal">Let's Connect</h2>
-                <p class="contact-intro reveal">I'm always interested in hearing about new opportunities and collaborations.</p>
+                <p class="contact-intro reveal">I'm looking for full-stack (.NET) or mobile developer roles in Kuala Lumpur or Selangor. I prefer hybrid work but I'm happy to be on-site, and I can start immediately.</p>
                 <div class="contact-info reveal">
                     <div class="contact-row">
                         <span class="contact-label">Phone</span>
-                        <a href="tel:+60111649659">+60111649659</a>
+                        <a href="tel:+60111649659" data-buddy="Talk soon!">+60111649659</a>
                     </div>
                     <div class="contact-row">
                         <span class="contact-label">Email</span>
-                        <a href="mailto:yanaezani48@gmail.com">yanaezani48@gmail.com</a>
+                        <a href="mailto:yanaezani48@gmail.com" data-buddy="Can't wait to hear from you!">yanaezani48@gmail.com</a>
                     </div>
                     <div class="contact-row">
                         <span class="contact-label">LinkedIn</span>
@@ -308,6 +441,6 @@
         <p>Based in Petaling Jaya, Selangor</p>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20261223-11"></script>
 </body>
 </html>
